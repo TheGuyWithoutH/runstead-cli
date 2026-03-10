@@ -1,0 +1,55 @@
+{
+  "name": "@runstead/cli",
+  "version": "0.1.0",
+  "description": "Deterministic control-plane CLI for long-running team orchestration.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "cli",
+    "orchestrator",
+    "agent",
+    "effect",
+    "codex",
+    "team"
+  ],
+  "homepage": "https://github.com/TheGuyWithoutH/runstead-cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheGuyWithoutH/runstead-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheGuyWithoutH/runstead-cli/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "team": "./dist/cli.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@effect/cli": "0.73.2",
+    "@effect/platform": "0.94.5",
+    "@effect/platform-node": "0.104.1",
+    "@effect/printer": "0.47.0",
+    "@effect/printer-ansi": "0.47.0",
+    "@effect/typeclass": "0.38.0",
+    "@openai/codex-sdk": "0.112.0",
+    "effect": "3.19.19"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}
